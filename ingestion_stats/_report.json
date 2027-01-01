@@ -1,0 +1,177 @@
+{
+  "generated_at": "2026-08-11T09:10:41.907420+00:00",
+  "n_runs": 1,
+  "overall": {
+    "n_runs": 1,
+    "video_ids": [
+      "ad21bb18_Learn_Arabic_Podcast__The_Future_of_AI_a"
+    ],
+    "mean_video_duration_s": 1262.43,
+    "mean_total_s": 6097.02,
+    "median_total_s": 6097.02,
+    "mean_ingest_ratio": 4.83,
+    "median_ingest_ratio": 4.83,
+    "mean_n_chunks": 168.0,
+    "mean_n_frames": 127.0,
+    "mean_graph_nodes": 26487.0,
+    "mean_graph_edges": 117351.0,
+    "mean_step_s": {
+      "captions": 709.42,
+      "chunking": 303.78,
+      "clip_embeddings": 6.97,
+      "diarization": 0.0,
+      "embeddings": 9.35,
+      "frame_extraction": 65.09,
+      "graph": 4347.2,
+      "graph_enrich": 0.0,
+      "indexing": 4.43,
+      "metadata": 0.1,
+      "ocr": 399.93,
+      "transcription": 191.57,
+      "video_description": 38.88
+    },
+    "step_share_pct": {
+      "captions": 11.6,
+      "chunking": 5.0,
+      "clip_embeddings": 0.1,
+      "diarization": 0.0,
+      "embeddings": 0.2,
+      "frame_extraction": 1.1,
+      "graph": 71.3,
+      "graph_enrich": 0.0,
+      "indexing": 0.1,
+      "metadata": 0.0,
+      "ocr": 6.6,
+      "transcription": 3.1,
+      "video_description": 0.6
+    },
+    "most_expensive_step": {
+      "step": "graph",
+      "mean_s": 4347.2
+    }
+  },
+  "by_type": {
+    "unknown": {
+      "n_runs": 1,
+      "video_ids": [
+        "ad21bb18_Learn_Arabic_Podcast__The_Future_of_AI_a"
+      ],
+      "mean_video_duration_s": 1262.43,
+      "mean_total_s": 6097.02,
+      "median_total_s": 6097.02,
+      "mean_ingest_ratio": 4.83,
+      "median_ingest_ratio": 4.83,
+      "mean_n_chunks": 168.0,
+      "mean_n_frames": 127.0,
+      "mean_graph_nodes": 26487.0,
+      "mean_graph_edges": 117351.0,
+      "mean_step_s": {
+        "captions": 709.42,
+        "chunking": 303.78,
+        "clip_embeddings": 6.97,
+        "diarization": 0.0,
+        "embeddings": 9.35,
+        "frame_extraction": 65.09,
+        "graph": 4347.2,
+        "graph_enrich": 0.0,
+        "indexing": 4.43,
+        "metadata": 0.1,
+        "ocr": 399.93,
+        "transcription": 191.57,
+        "video_description": 38.88
+      },
+      "step_share_pct": {
+        "captions": 11.6,
+        "chunking": 5.0,
+        "clip_embeddings": 0.1,
+        "diarization": 0.0,
+        "embeddings": 0.2,
+        "frame_extraction": 1.1,
+        "graph": 71.3,
+        "graph_enrich": 0.0,
+        "indexing": 0.1,
+        "metadata": 0.0,
+        "ocr": 6.6,
+        "transcription": 3.1,
+        "video_description": 0.6
+      },
+      "most_expensive_step": {
+        "step": "graph",
+        "mean_s": 4347.2
+      }
+    }
+  },
+  "by_langue": {
+    "ar": {
+      "n_runs": 1,
+      "video_ids": [
+        "ad21bb18_Learn_Arabic_Podcast__The_Future_of_AI_a"
+      ],
+      "mean_video_duration_s": 1262.43,
+      "mean_total_s": 6097.02,
+      "median_total_s": 6097.02,
+      "mean_ingest_ratio": 4.83,
+      "median_ingest_ratio": 4.83,
+      "mean_n_chunks": 168.0,
+      "mean_n_frames": 127.0,
+      "mean_graph_nodes": 26487.0,
+      "mean_graph_edges": 117351.0,
+      "mean_step_s": {
+        "captions": 709.42,
+        "chunking": 303.78,
+        "clip_embeddings": 6.97,
+        "diarization": 0.0,
+        "embeddings": 9.35,
+        "frame_extraction": 65.09,
+        "graph": 4347.2,
+        "graph_enrich": 0.0,
+        "indexing": 4.43,
+        "metadata": 0.1,
+        "ocr": 399.93,
+        "transcription": 191.57,
+        "video_description": 38.88
+      },
+      "step_share_pct": {
+        "captions": 11.6,
+        "chunking": 5.0,
+        "clip_embeddings": 0.1,
+        "diarization": 0.0,
+        "embeddings": 0.2,
+        "frame_extraction": 1.1,
+        "graph": 71.3,
+        "graph_enrich": 0.0,
+        "indexing": 0.1,
+        "metadata": 0.0,
+        "ocr": 6.6,
+        "transcription": 3.1,
+        "video_description": 0.6
+      },
+      "most_expensive_step": {
+        "step": "graph",
+        "mean_s": 4347.2
+      }
+    }
+  },
+  "ingest_ratio_by_type": {
+    "unknown": 4.83
+  },
+  "ingest_ratio_by_langue": {
+    "ar": 4.83
+  },
+  "most_expensive_step_overall": {
+    "step": "graph",
+    "mean_s": 4347.2
+  },
+  "most_expensive_step_by_type": {
+    "unknown": {
+      "step": "graph",
+      "mean_s": 4347.2
+    }
+  },
+  "most_expensive_step_by_langue": {
+    "ar": {
+      "step": "graph",
+      "mean_s": 4347.2
+    }
+  }
+}
