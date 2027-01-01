@@ -10,7 +10,9 @@ services:
         sync: false
       - key: SUPABASE_ANON_KEY
         sync: false
-      - key: HF_TOKEN
+      - key: CF_ACCOUNT_ID
+        sync: false
+      - key: CF_API_TOKEN
         sync: false
       - key: OPENROUTER_API_KEY
         sync: false

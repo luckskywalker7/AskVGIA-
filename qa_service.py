@@ -47,7 +47,9 @@ SUPABASE_ANON_KEY = os.environ.get("SUPABASE_ANON_KEY", "")
 HF_TOKEN = os.environ.get("HF_TOKEN", "")
 OPENROUTER_API_KEY = os.environ.get("OPENROUTER_API_KEY", "")
 
-HF_EMBED_URL = "https://router.huggingface.co/hf-inference/models/BAAI/bge-m3/pipeline/feature-extraction"
+CF_ACC = os.environ.get("CF_ACCOUNT_ID", "").strip()
+CF_TOKEN = os.environ.get("CF_API_TOKEN", "").strip()
+EMBED_URL = f"https://api.cloudflare.com/client/v4/accounts/{CF_ACC}/ai/run/@cf/baai/bge-m3"
 
 # Free model IDs rotate constantly on OpenRouter (models get retired without
 # notice). "openrouter/free" is their auto-router: it picks whatever free model
@@ -221,30 +223,33 @@ def language_directive(lang: str) -> str:
 
 
 async def embed_question(text: str) -> List[float]:
-    """BGE-M3 dense 1024-d via HF Inference API, with cold-start retries."""
-    if not HF_TOKEN:
+    """BGE-M3 dense 1024-d via Cloudflare Workers AI, with retries."""
+    if not (CF_ACC and CF_TOKEN):
         # Same treatment as a dead endpoint: /ask degrades to keyword retrieval
         # rather than 500-ing, so a missing token costs precision, not service.
-        raise EmbeddingUnavailable("HF_TOKEN not set")
+        raise EmbeddingUnavailable("CF_ACCOUNT_ID / CF_API_TOKEN not set")
 
-    payload = {"inputs": text, "options": {"wait_for_model": True}}
-    headers = {"Authorization": f"Bearer {HF_TOKEN}"}
+    payload = {"text": [text]}
+    headers = {"Authorization": f"Bearer {CF_TOKEN}"}
 
     last = None
     async with httpx.AsyncClient(timeout=120) as client:
         for attempt in range(8):
             try:
-                r = await client.post(HF_EMBED_URL, json=payload, headers=headers)
+                r = await client.post(EMBED_URL, json=payload, headers=headers)
                 if r.status_code == 503:                 # model cold-loading
                     last = "model loading (503)"
                     await asyncio.sleep(min(8 + attempt * 6, 30))
                     continue
+                # daily free quota used up: retrying won't help until 00:00 UTC
+                if r.status_code == 429 and "daily free allocation" in r.text:
+                    raise EmbeddingUnavailable("CF daily quota used up")
                 if r.status_code == 429:                 # rate limited
                     last = "rate limited (429)"
                     await asyncio.sleep(min(6 + attempt * 4, 25))
                     continue
                 if r.status_code >= 400:
-                    last = f"HF {r.status_code}: {r.text[:160]}"
+                    last = f"CF {r.status_code}: {r.text[:160]}"
                     # 402 = the HF account has no Inference credits left. That is
                     # permanent until someone tops up, so retrying is pure
                     # latency: eight attempts burned ~35s and then reported "the
@@ -255,10 +260,7 @@ async def embed_question(text: str) -> List[float]:
                         raise EmbeddingUnavailable(last)
                     await asyncio.sleep(4)
                     continue
-                vec = r.json()
-                # HF may return [1024] or [[1024]] depending on the pipeline
-                while isinstance(vec, list) and vec and isinstance(vec[0], list):
-                    vec = vec[0]
+                vec = r.json()["result"]["data"][0]
                 if not isinstance(vec, list) or len(vec) != 1024:
                     raise ValueError(f"unexpected embedding shape: {len(vec) if isinstance(vec,list) else type(vec)}")
                 return [float(x) for x in vec]
@@ -994,7 +996,7 @@ async def health():
     return {
         "ok": True,
         "supabase": bool(SUPABASE_ANON_KEY),
-        "hf": bool(HF_TOKEN),
+        "cf": bool(CF_ACC and CF_TOKEN),
         "openrouter": bool(OPENROUTER_API_KEY),
     }
 
